@@ -2,19 +2,70 @@
 https://thunderous-custard-4d5952.netlify.app/
 
 
-# React + Vite
+#Overview
+->  Project Description
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This project demonstrates the creation and usage of a custom React hook (useFetch) to fetch data from an external API. The hook efficiently manages loading, error, and data states and exposes a refetch function for manual re-fetching.
 
-Currently, two official plugins are available:
+->Enhancements
+1️⃣ Custom Hook Design (useFetch)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Created a reusable hook named useFetch.
 
-## React Compiler
+Accepted a URL as a parameter to make the hook generic and reusable.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Used Axios for cleaner API handling and better error responses.
 
-## Expanding the ESLint configuration
+Returned:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+dataarray → fetched API data
+loading → loading state
+error → error object
+refetch → manual re-fetch trigger
+
+📌 Why useCallback?
+To prevent unnecessary re-creation of the fetch function
+
+2️⃣ State Management
+
+Used useState for:
+
+Loading state
+
+API data
+
+Error handling
+
+Used useEffect to trigger initial data fetch.
+
+Used useCallback to memoize the fetch function.
+
+3️⃣ UI Enhancements
+
+Skeleton Loader displayed while data is loading.
+
+Error Component displays meaningful error messages when the API fails.
+
+Refetch Button in the header allows manual retry.
+
+Tailwind CSS used for responsive layout and styling.
+
+4️⃣ Error Handling Strategy
+
+Handled network errors gracefully.
+
+Added developer instruction tooltip to simulate offline mode using DevTools.
+
+Displayed error message and error code to help debugging.
+
+5️⃣ Component Structure
+
+App.jsx → Main component and layout
+
+useFetch.js → Custom hook logic
+
+Header.jsx → Header + refetch button
+
+Skeletonload.jsx → Loading UI
+
+Error.jsx → Error UI
